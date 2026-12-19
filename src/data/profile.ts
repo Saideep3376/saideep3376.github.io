@@ -15,6 +15,7 @@ export const profile = {
   status: 'MSc Embedded Systems Engineering · University of Freiburg',
   email: 'srisaideepduduka@gmail.com',
   cv: '/files/Sri_Sai_Deep_Duduka_CV.pdf',
+  // Add Google Scholar / ORCID here once the RoboVis paper is indexed.
   socials: [
     { label: 'LinkedIn', url: 'https://www.linkedin.com/in/saideepduduka' },
     { label: 'GitHub', url: 'https://github.com/Saideep3376' },
@@ -24,6 +25,9 @@ export const profile = {
     'My work sits where hardware meets control: designing controllers and the embedded systems that run them. As Vice Head and control lead of our AUV team, I built the control and state estimation for a vehicle that placed 6th at SAUVC 2025 and led to a peer-reviewed paper. At DRDL I built reinforcement-learning navigation for embedded robots, and at Centrale Lille I designed distributed controllers for autonomous vehicle fleets.',
     "I'm always happy to talk about robotics, control and embedded systems, or opportunities to work on them.",
   ],
+  title: 'MSc student, Embedded Systems Engineering',
+  affiliation: 'University of Freiburg',
+  interests: ['Control of autonomous robots', 'State estimation & sensor fusion', 'Embedded systems & sensor electronics', 'Learning-based control on edge hardware'],
   stats: [
     { value: '#1', label: 'Rank in B.Tech class of 90' },
     { value: '9.55', label: 'B.Tech GPA / 10' },
@@ -74,6 +78,8 @@ export const publications = [
     venue:
       '6th International Conference on Robotics, Computer Vision and Intelligent Systems (RoboVis 2026), Marbella, Spain',
     note: 'Peer-reviewed short paper. To appear in Springer CCIS proceedings.',
+    image: '' as string, // e.g. '/images/publications/auv-paper.jpg'
+    project: 'autonomous-underwater-vehicle',
     year: 2026,
     links: [{ label: 'Conference', url: 'https://robovis.scitevents.org' }],
   },
@@ -129,4 +135,15 @@ export const certifications = [
   'Workshop on Recent Trends in VLSI Design & Embedded Systems (RTVDES) 2024',
   'MATLAB Onramp',
   'Simulink Onramp',
+];
+
+// Newest first. Add one line per update; the home page shows the latest few.
+export const news = [
+  { date: 'Oct 2026', text: 'Started my MSc in Embedded Systems Engineering at the University of Freiburg.' },
+  { date: 'Aug 2026', text: 'Graduated first in my B.Tech class at Mahindra University and received the Scholar of Merit Award (Gold Medal).' },
+  { date: 'Mar 2026', text: 'Presented our AUV design and control paper at RoboVis 2026 in Marbella, Spain.' },
+  { date: 'Feb 2026', text: 'Began an exchange semester at Centrale Lille, France.' },
+  { date: 'Jun 2025', text: 'Joined DRDL (DRDO), Hyderabad, as a research intern working on RL-based robot navigation.' },
+  { date: 'Mar 2025', text: 'Our AUV team placed 6th of 45+ international teams at SAUVC 2025 in Singapore.' },
+  { date: 'Nov 2024', text: 'Finalist (top 25 of 600+ teams) in the Lam Research Challenge at IISc Bangalore.' },
 ];

@@ -9,7 +9,6 @@ const cats = [...new Set(projects.map((p) => p.data.category))];
 <Base title="Projects" description="Robotics, control and embedded-systems projects by Sri Sai Deep Duduka.">
   <section class="top">
     <div class="wrap">
-      <p class="eyebrow"><span class="num">//</span> Projects</p>
       <h1>Projects</h1>
       <p class="lead">Control, robotics and embedded systems work, from competition vehicles to research simulations.</p>
       <div class="filters" role="group" aria-label="Filter by category">
@@ -33,7 +32,7 @@ const cats = [...new Set(projects.map((p) => p.data.category))];
 </script>
 <style>
   .top { padding: 64px 0 32px; }
-  h1 { font-size: clamp(40px, 6vw, 64px); letter-spacing: -0.035em; margin: 10px 0 12px; }
+  h1 { font-size: clamp(40px, 6vw, 64px); margin: 10px 0 12px; }
   .lead { font-size: 19px; color: var(--ink-2); max-width: 36em; }
   .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .f { font: 500 14px var(--sans); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-elev); color: var(--ink-2); cursor: pointer; }

@@ -3,16 +3,15 @@ import { profile } from '../data/profile';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const nav = [
   { label: 'About', href: `${base}/#about` },
+  { label: 'News', href: `${base}/#news` },
+  { label: 'Publications', href: `${base}/#publications` },
   { label: 'Projects', href: `${base}/projects/` },
   { label: 'Experience', href: `${base}/#experience` },
-  { label: 'Publications', href: `${base}/#publications` },
-  { label: 'Contact', href: `${base}/#contact` },
 ];
 ---
 <header class="hdr">
   <div class="wrap row">
     <a class="logo" href={`${base}/`} aria-label="Home">
-      <span class="mark">{profile.initials}</span>
       <span class="nm">{profile.name}</span>
     </a>
     <nav aria-label="Main">
@@ -55,12 +54,12 @@ const nav = [
     border-bottom: 1px solid var(--line);
   }
   .row { display: flex; align-items: center; gap: 24px; height: 64px; }
-  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 650; }
+  .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-family: var(--serif); }
   .mark {
     font-family: var(--mono); font-size: 13px; width: 32px; height: 32px; display: grid; place-items: center;
     border-radius: 8px; background: var(--ink); color: var(--bg);
   }
-  .nm { font-size: 15px; }
+  .nm { font-size: 18px; }
   nav { margin-left: auto; }
   nav ul { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
   nav a { text-decoration: none; font-size: 14.5px; color: var(--ink-2); padding: 6px 10px; border-radius: 8px; }

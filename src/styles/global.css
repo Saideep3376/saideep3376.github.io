@@ -1,18 +1,19 @@
 :root {
-  --bg: #f6f5f1;
+  --bg: #fcfcfa;
   --bg-elev: #ffffff;
   --ink: #15171a;
   --ink-2: #4a4f57;
   --ink-3: #80868f;
   --line: #e2e0d9;
-  --accent: #0f6fde;
+  --accent: #1d4ed8;
   --accent-ink: #ffffff;
-  --accent-soft: #e4eefb;
+  --accent-soft: #e8eefc;
   --signal: #e8742b;
   --radius: 14px;
+  --serif: 'Source Serif 4 Variable', Georgia, 'Times New Roman', serif;
   --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-  --maxw: 1120px;
+  --maxw: 1000px;
   color-scheme: light;
 }
 
@@ -45,8 +46,11 @@ body {
 }
 
 a { color: inherit; }
+.link { color: var(--accent); text-decoration: none; }
+.link:hover { text-decoration: underline; }
 img, video { max-width: 100%; display: block; }
-h1, h2, h3, h4 { line-height: 1.2; margin: 0; letter-spacing: -0.02em; }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; letter-spacing: -0.01em; }
+h1, h2 { font-family: var(--serif); font-weight: 600; }
 p { margin: 0 0 1em; }
 
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
@@ -61,7 +65,10 @@ p { margin: 0 0 1em; }
 }
 .eyebrow .num { color: var(--accent); }
 
-.section { padding: 88px 0; border-top: 1px solid var(--line); }
+.section { padding: 56px 0; }
+.section > .wrap > h2, .sec-title { font-size: 28px; padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 24px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.sec-title a { font-family: var(--sans); font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: none; }
+.sec-title a:hover { text-decoration: underline; }
 .section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 40px; flex-wrap: wrap; }
 .section-head h2 { font-size: clamp(28px, 4vw, 40px); margin-top: 8px; }
 .section-head .more { font-family: var(--mono); font-size: 14px; color: var(--accent); text-decoration: none; }

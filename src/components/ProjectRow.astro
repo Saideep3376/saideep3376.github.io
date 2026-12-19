@@ -1,0 +1,37 @@
+---
+// Compact "thumbnail left, text right" row, the classic research-page layout.
+import type { CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const d = project.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const href = `${base}/projects/${project.id}/`;
+---
+<article class="row reveal">
+  <a href={href} class="thumb" tabindex="-1" aria-hidden="true"><Media src={d.cover?.src} alt={d.cover?.alt ?? d.title} type={d.cover?.type} /></a>
+  <div>
+    <h3><a href={href}>{d.title}</a></h3>
+    <p class="meta">{d.context} · {d.period}</p>
+    <p class="sum">{d.summary}</p>
+    {d.highlights.length > 0 && <p class="hl">{d.highlights.join(' · ')}</p>}
+    <p class="links">
+      <a class="link" href={href}>Details</a>
+      {d.links.map((l) => <> · <a class="link" href={l.url} target="_blank" rel="noopener">{l.label}</a></>)}
+    </p>
+  </div>
+</article>
+<style>
+  .row { display: grid; grid-template-columns: 240px 1fr; gap: 24px; padding: 18px 0; }
+  .row + :global(.row) { border-top: 1px dashed var(--line); }
+  .thumb { text-decoration: none; }
+  .thumb :global(.placeholder), .thumb :global(.media) { aspect-ratio: 4 / 3; font-size: 11px; }
+  h3 { font-size: 18.5px; font-weight: 650; }
+  h3 a { text-decoration: none; }
+  h3 a:hover { color: var(--accent); }
+  .meta { font-size: 14px; color: var(--ink-3); margin: 4px 0 8px; }
+  .sum { font-size: 15.5px; color: var(--ink-2); margin-bottom: 6px; }
+  .hl { font-size: 14px; font-weight: 600; color: var(--signal); margin-bottom: 6px; }
+  .links { font-size: 14.5px; margin: 0; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; gap: 12px; } }
+</style>
