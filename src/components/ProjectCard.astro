@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Media from './Media.astro';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const d = project.data;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<a class="pc card reveal" href={`${base}/projects/${project.id}/`}>
+  <Media src={d.cover?.src} alt={d.cover?.alt ?? d.title} type={d.cover?.type} />
+  <div class="body">
+    <div class="meta"><span class="cat">{d.category}</span><span>{d.period}</span></div>
+    <h3>{d.title}</h3>
+    <p>{d.summary}</p>
+    {d.highlights.length > 0 && (
+      <ul class="hl">{d.highlights.map((h) => <li>{h}</li>)}</ul>
+    )}
+    <div class="chips">{d.tags.slice(0, 4).map((t) => <span class="chip plain">{t}</span>)}</div>
+  </div>
+</a>
+<style>
+  .pc { display: flex; flex-direction: column; padding: 12px; text-decoration: none; transition: transform .2s, border-color .2s, box-shadow .2s; }
+  .pc:hover { transform: translateY(-3px); border-color: var(--ink-3); box-shadow: 0 12px 30px -18px rgba(0,0,0,.35); }
+  .body { padding: 16px 8px 8px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .meta { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--ink-3); }
+  .cat { color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
+  h3 { font-size: 20px; }
+  p { color: var(--ink-2); font-size: 15px; margin: 0; }
+  .hl { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+  .hl li { font-size: 14px; font-weight: 550; padding-left: 16px; position: relative; }
+  .hl li::before { content: ''; position: absolute; left: 0; top: .6em; width: 7px; height: 7px; border-radius: 2px; background: var(--signal); }
+  .chips { margin-top: auto; padding-top: 6px; }
+</style>

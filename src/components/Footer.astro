@@ -1,0 +1,20 @@
+---
+import { profile } from '../data/profile';
+const year = new Date().getFullYear();
+---
+<footer>
+  <div class="wrap row">
+    <span>© {year} {profile.name}</span>
+    <span class="links">
+      {profile.socials.map((s) => <a href={s.url} target="_blank" rel="noopener">{s.label}</a>)}
+      <a href={`mailto:${profile.email}`}>Email</a>
+    </span>
+  </div>
+</footer>
+<style>
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-size: 14px; color: var(--ink-3); }
+  .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .links { display: flex; gap: 18px; }
+  a { text-decoration: none; }
+  a:hover { color: var(--ink); }
+</style>
