@@ -1,0 +1,37 @@
+---
+import { demos, type DemoId } from '../demos/config';
+interface Props {
+  id: DemoId;
+  size?: 'home' | 'page' | 'bare'; // bare: a small picture without controls
+}
+const { id, size = 'home' } = Astro.props;
+const d = demos[id];
+const bare = size === 'bare';
+const buttons = d.buttons.filter((b) => size === 'page' || !b.more);
+const input = `${id}-${d.range?.name}`;
+---
+<figure class:list={['demo', size]} data-demo={id} data-bare={String(bare)}>
+  <canvas role="img" aria-label={d.alt} class={id}></canvas>
+  {!bare && (
+    <figcaption>
+      <p>{d.hint}</p>
+      {d.range && (
+        <div class="range">
+          <label for={input}>{d.range.label}</label>
+          <output for={input}>{d.range.value}{d.range.unit}</output>
+          <input id={input} type="range" name={d.range.name} min={d.range.min} max={d.range.max}
+            step={d.range.step} value={d.range.value} data-unit={d.range.unit} />
+        </div>
+      )}
+      <div class="row">
+        {buttons.map((b, i) => <button type="button" data-act={b.act} class:list={{ hot: i === 0 }}>{b.label}</button>)}
+        <button type="button" data-pause>Pause</button>
+        <span class="read">{d.readout} <strong data-readout></strong></span>
+      </div>
+    </figcaption>
+  )}
+</figure>
+<script>
+  import { mount } from '../demos/mount';
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach(mount);
+</script>

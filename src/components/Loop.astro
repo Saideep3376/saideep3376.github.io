@@ -1,0 +1,52 @@
+---
+// A feedback loop drawn from a project's front matter. Wide screens get a row, phones a column.
+interface Props { caption: string; forward: string[]; feedback: string }
+const { caption, forward, feedback } = Astro.props;
+const label = `${forward.join(', then ')}. ${feedback} feeds back to ${forward[1]}.`;
+const n = forward.length;
+
+function lines(text: string, max: number) {
+  const out: string[] = [];
+  for (const word of text.split(' ')) {
+    const last = out[out.length - 1];
+    if (last && (last + ' ' + word).length <= max) out[out.length - 1] = last + ' ' + word;
+    else out.push(word);
+  }
+  return out;
+}
+const BW = 190, BH = 76, STEP = (1000 - BW) / (n - 1);
+const x = (i: number) => i * STEP;
+const from = x(n - 1) + BW / 2, to = x(1) + BW / 2;
+const V = 118, VX = 0, VW = 190, H = (n - 1) * V + BH;
+---
+<figure class="loop">
+  <figcaption>{caption}</figcaption>
+  <svg class="wide" viewBox="-2 -2 1004 224" role="img" aria-label={label}>
+    {forward.map((t, i) => (
+      <Fragment>
+        <rect x={x(i)} y="0" width={BW} height={BH} rx="6" class={i ? 'box' : 'goal'} />
+        {lines(t, 15).map((l, k, all) => <text x={x(i) + BW / 2} y={BH / 2 + 7 + (k - (all.length - 1) / 2) * 24} class={i ? '' : 'on'}>{l}</text>)}
+        {i > 0 && <path d={`M${x(i - 1) + BW} ${BH / 2}H${x(i) - 4}`} class="wire" />}
+        {i > 0 && <path d={`M${x(i) - 14} ${BH / 2 - 8}L${x(i) - 2} ${BH / 2}L${x(i) - 14} ${BH / 2 + 8}Z`} class="tip" />}
+      </Fragment>
+    ))}
+    <path d={`M${from} ${BH}V182H${to}V${BH + 6}`} class="back" />
+    <path d={`M${to - 8} ${BH + 16}L${to} ${BH + 3}L${to + 8} ${BH + 16}Z`} class="tip hot" />
+    <rect x={(from + to) / 2 - 160} y="146" width="320" height="72" rx="6" class="sense" />
+    {lines(feedback, 28).map((l, k, all) => <text x={(from + to) / 2} y={189 + (k - (all.length - 1) / 2) * 24}>{l}</text>)}
+  </svg>
+  <svg class="tall" viewBox={`-2 -2 344 ${H + 4}`} role="img" aria-label={label}>
+    {forward.map((t, i) => (
+      <Fragment>
+        <rect x={VX} y={i * V} width={VW} height={BH} rx="6" class={i ? 'box' : 'goal'} />
+        {lines(t, 15).map((l, k, all) => <text x={VW / 2} y={i * V + BH / 2 + 7 + (k - (all.length - 1) / 2) * 24} class={i ? '' : 'on'}>{l}</text>)}
+        {i > 0 && <path d={`M${VW / 2} ${i * V - V + BH}V${i * V - 4}`} class="wire" />}
+        {i > 0 && <path d={`M${VW / 2 - 8} ${i * V - 14}L${VW / 2} ${i * V - 2}L${VW / 2 + 8} ${i * V - 14}Z`} class="tip" />}
+      </Fragment>
+    ))}
+    <path d={`M${VW} ${H - BH / 2}H276V${V + BH / 2}H${VW + 6}`} class="back" />
+    <path d={`M${VW + 16} ${V + BH / 2 - 8}L${VW + 3} ${V + BH / 2}L${VW + 16} ${V + BH / 2 + 8}Z`} class="tip hot" />
+    <rect x="212" y={(V + H) / 2 - 56} width="128" height="112" rx="6" class="sense" />
+    {lines(feedback, 11).map((l, k, all) => <text x="276" y={(V + H) / 2 + 7 + (k - (all.length - 1) / 2) * 23} class="small">{l}</text>)}
+  </svg>
+</figure>

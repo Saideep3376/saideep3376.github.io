@@ -1,29 +1,24 @@
 ---
-title: Distributed Cooperative Control of Autonomous Vehicle Fleets
-summary: From a six-state nonlinear model of a Renault ZOE to LMI-based controllers and consensus-driven formation control for a three-vehicle fleet.
-period: Mar 2026 – Jun 2026
-date: 2026-06-01
-context: Research project, Centrale Lille
-category: Control
-tags: [LQR, LMI, Lyapunov Stability, Consensus, Formation Control, MATLAB, YALMIP]
-featured: true
-highlights:
-  - Research project graded A+
-  - 3-vehicle formation control
-cover:
-  alt: Simulated trajectories of the three-vehicle formation
-  caption: Figure coming soon
-gallery: []
-links: []
+title: Cooperative car fleet
+order: 3
+period: March to June 2026
+where: Centrale Lille, France
+role: Research project, graded A+
+tools: [MATLAB, LQR, LMI design, YALMIP, SeDuMi, Lyapunov stability, Consensus control]
+summary: Controllers that let three autonomous cars follow a path together and hold a triangle, sharing only local information.
+problem: Keep several cars in formation along a path when no single car, or central computer, directs them all.
+part: I modelled a Renault ZOE from measured data, designed LQR and LMI-based controllers for it, and extended them to a fleet that agrees through its neighbours.
+result: Three simulated cars track a trajectory and hold a triangular formation at the same time. The project was graded A+.
+demo: fleet
+demoNote: Three simplified cars, steered by feedback linearisation. The front car follows the target. The others average what their neighbours report. The research used a six-state model and controllers designed with LMIs.
+loop:
+  caption: What each car does, many times a second
+  forward: [Path, Controller, Car]
+  feedback: Own state and neighbours
 ---
 
-## Overview
-
-A research project on how a fleet of autonomous cars can track trajectories together while holding a formation, using only local information and communication between neighbours.
-
-## What I did
-
-- Built a **six-state nonlinear bicycle model** of a Renault ZOE from experimental vehicle data, and designed **state-feedback and LQR** controllers for trajectory tracking.
-- Designed an **LMI-based state-feedback controller** grounded in Lyapunov stability theory using YALMIP and SeDuMi, and verified closed-loop stability through eigenvalue analysis.
-- Extended the controller to a **distributed multi-vehicle framework** using graph-theoretic communication, consensus-based coordination and local state information.
-- Implemented **distance-based and triangular formation control** for three vehicles, achieving simultaneous trajectory tracking and formation keeping in MATLAB simulation.
+- Built a six-state nonlinear bicycle model of the Renault ZOE from experimental vehicle data.
+- Designed state-feedback and LQR controllers for trajectory tracking.
+- Designed an LMI-based controller from Lyapunov stability theory, and verified it by eigenvalue analysis.
+- Extended it to several vehicles with graph-based communication and consensus.
+- Added distance-based and triangular formation control in MATLAB.
